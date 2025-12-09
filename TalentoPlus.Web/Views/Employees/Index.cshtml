@@ -1,0 +1,47 @@
+﻿
+@model IEnumerable<TalentoPlus.Application.DTOs.EmployeeDto>
+
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<h1>Empleados</h1>
+
+<p>
+    <a asp-controller="Employees" asp-action="Import">Importar desde Excel</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No hay empleados registrados.</p>
+}
+else
+{
+    <table>
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Documento</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Departamento</th>
+            <th>Cargo</th>
+            <th>Estado</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Id</td>
+                <td>@e.Document</td>
+                <td>@e.FullName</td>
+                <td>@e.Email</td>
+                <td>@e.DepartmentName</td>
+                <td>@e.Position</td>
+                <td>@e.Status</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

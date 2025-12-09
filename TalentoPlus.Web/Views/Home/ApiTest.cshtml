@@ -1,0 +1,142 @@
+﻿
+
+@{
+    ViewData["Title"] = "Probar API";
+}
+
+<h1>Probar API (Auth + Perfil)</h1>
+
+<section>
+    <h2>1. Registro de empleado (POST /api/auth/register)</h2>
+    <form id="registerForm">
+        <div>
+            <label>Documento:</label>
+            <input type="text" id="regDocument" required />
+        </div>
+        <div>
+            <label>Nombre completo:</label>
+            <input type="text" id="regFullName" required />
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" id="regEmail" required />
+        </div>
+        <div>
+            <label>Teléfono:</label>
+            <input type="text" id="regPhone" required />
+        </div>
+        <div>
+            <label>DepartmentId:</label>
+            <input type="text" id="regDeptId" value="1" />
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" id="regPassword" required />
+        </div>
+        <button type="submit">Registrar</button>
+    </form>
+    <pre id="registerResult"></pre>
+</section>
+
+<hr />
+
+<section>
+    <h2>2. Login (POST /api/auth/login)</h2>
+    <form id="loginForm">
+        <div>
+            <label>Email:</label>
+            <input type="email" id="loginEmail" required />
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" id="loginPassword" required />
+        </div>
+        <button type="submit">Login</button>
+    </form>
+    <p>Token (se guarda en localStorage como <code>jwtToken</code>):</p>
+    <pre id="loginResult"></pre>
+</section>
+
+<hr />
+
+<section>
+    <h2>3. Ver mi perfil (GET /api/me)</h2>
+    <button id="btnGetProfile">Obtener perfil</button>
+    <pre id="profileResult"></pre>
+</section>
+
+<script>
+    const baseUrl = window.location.origin; // http://localhost:5000
+
+    // Registro
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+            document: document.getElementById('regDocument').value,
+            fullName: document.getElementById('regFullName').value,
+            email: document.getElementById('regEmail').value,
+            phone: document.getElementById('regPhone').value,
+            departmentId: parseInt(document.getElementById('regDeptId').value),
+            password: document.getElementById('regPassword').value
+        };
+
+        const res = await fetch(`${baseUrl}/api/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        document.getElementById('registerResult').textContent =
+            `Status: ${res.status}\n\n${text || '(sin cuerpo)'}`;
+    });
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+            email: document.getElementById('loginEmail').value,
+            password: document.getElementById('loginPassword').value
+        };
+
+        const res = await fetch(`${baseUrl}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => null);
+        let output = `Status: ${res.status}\n\n`;
+
+        if (data && data.token) {
+            localStorage.setItem('jwtToken', data.token);
+            output += `Token guardado en localStorage.\n\n${data.token}`;
+        } else {
+            output += JSON.stringify(data, null, 2);
+        }
+
+        document.getElementById('loginResult').textContent = output;
+    });
+
+    // Perfil
+    document.getElementById('btnGetProfile').addEventListener('click', async () => {
+        const token = localStorage.getItem('jwtToken');
+        if (!token) {
+            document.getElementById('profileResult').textContent =
+                'No hay token guardado. Haz login primero.';
+            return;
+        }
+
+        const res = await fetch(`${baseUrl}/api/me`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const text = await res.text();
+        document.getElementById('profileResult').textContent =
+            `Status: ${res.status}\n\n${text}`;
+    });
+</script>

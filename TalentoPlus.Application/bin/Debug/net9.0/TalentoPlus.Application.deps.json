@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "TalentoPlus.Application/1.0.0": {
+        "dependencies": {
+          "TalentoPlus.Domain": "1.0.0"
+        },
+        "runtime": {
+          "TalentoPlus.Application.dll": {}
+        }
+      },
+      "TalentoPlus.Domain/1.0.0": {
+        "runtime": {
+          "TalentoPlus.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TalentoPlus.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "TalentoPlus.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

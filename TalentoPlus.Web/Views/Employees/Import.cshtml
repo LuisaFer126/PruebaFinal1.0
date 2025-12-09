@@ -1,0 +1,37 @@
+﻿
+@{
+    ViewData["Title"] = "Importar empleados";
+}
+
+<h1>Importar empleados desde Excel</h1>
+
+<p>El archivo debe tener al menos estas columnas:</p>
+<ul>
+    <li>Columna A: Documento</li>
+    <li>Columna B: Nombre completo</li>
+    <li>Columna C: Email</li>
+    <li>Columna D: Departamento</li>
+</ul>
+
+<form asp-action="Import" asp-controller="Employees" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Archivo Excel:</label>
+        <input type="file" name="file" />
+    </div>
+    <button type="submit">Importar</button>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div>
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p style="color:red">@error.ErrorMessage</p>
+        }
+    </div>
+}
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:green">@ViewBag.Message</p>
+}

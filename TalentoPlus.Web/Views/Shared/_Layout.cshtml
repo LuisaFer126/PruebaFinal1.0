@@ -1,0 +1,28 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - TalentoPlus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="nav-brand">TalentoPlus</div>
+        <ul class="nav-links">
+            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li><a asp-controller="Employees" asp-action="Index">Empleados</a></li>
+            <li><a asp-controller="Employees" asp-action="Import">Importar Excel</a></li>
+            <li><a asp-controller="Home" asp-action="ApiTest">Probar API</a></li>
+            <li><a href="/swagger" target="_blank">Swagger</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    @RenderBody()
+</main>
+</body>
+</html>

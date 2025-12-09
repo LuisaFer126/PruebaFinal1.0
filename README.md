@@ -196,7 +196,7 @@ Example configuration section in `appsettings.json` (names may differ):
   "Password": "your-password",
   "From": "no-reply@example.com"
 }
-
+---
 ### Health Check
 
 The application includes a simple health endpoint used for monitoring and local diagnostics.
@@ -270,5 +270,6 @@ Testing & Development Tips
     - Database connectivity
     - Excel import workflow
     - PDF generation and email sending (if enabled)
+
 
 
